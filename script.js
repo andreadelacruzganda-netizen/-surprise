@@ -1,3 +1,4 @@
+```javascript
 const stages = [
     document.getElementById("introStage"),
     document.getElementById("photoStage1"),
@@ -10,17 +11,23 @@ const stages = [
 
 const music = document.getElementById("birthdayMusic");
 
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas ? canvas.getContext("2d") : null;
+
 let currentStage = 0;
 let fireworksAnimation = null;
 let particles = [];
 
-const canvas = document.getElementById("fireworksCanvas");
-const ctx = canvas.getContext("2d");
-
 // CHANGE PAGE
 function showStage(stageNumber) {
+    if (stageNumber < 0 || stageNumber >= stages.length) {
+        return;
+    }
+
     stages.forEach(stage => {
-        stage.classList.remove("active");
+        if (stage) {
+            stage.classList.remove("active");
+        }
     });
 
     stages[stageNumber].classList.add("active");
@@ -33,12 +40,16 @@ function showStage(stageNumber) {
 }
 
 // OPEN SURPRISE
-document.getElementById("openButton").addEventListener("click", () => {
+const openButton = document.getElementById("openButton");
+
+openButton.addEventListener("click", async () => {
     showStage(1);
 
-    music.play().catch(() => {
-        console.log("Music playback was blocked.");
-    });
+    try {
+        await music.play();
+    } catch (error) {
+        console.error("Music could not play:", error);
+    }
 });
 
 // NEXT PHOTO BUTTONS
@@ -77,11 +88,18 @@ document.getElementById("replayButton").addEventListener("click", () => {
     showStage(0);
 
     particles = [];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
 });
 
 // CANVAS SIZE
 function resizeCanvas() {
+    if (!canvas) {
+        return;
+    }
+
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 }
@@ -117,6 +135,10 @@ class Particle {
     }
 
     draw() {
+        if (!ctx) {
+            return;
+        }
+
         ctx.save();
 
         ctx.globalAlpha = this.alpha;
@@ -163,6 +185,10 @@ function createFirework(x, y) {
 
 // FIREWORK ANIMATION
 function animateFireworks() {
+    if (!ctx || !canvas) {
+        return;
+    }
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -192,6 +218,10 @@ function startFireworks() {
 
     particles = [];
 
+    if (!canvas || !ctx) {
+        return;
+    }
+
     for (let i = 0; i < 5; i++) {
         createFirework(
             Math.random() * canvas.width,
@@ -210,5 +240,9 @@ function stopFireworks() {
     }
 
     particles = [];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
 }
+```
