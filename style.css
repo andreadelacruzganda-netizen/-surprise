@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ffd6e7,
+        #f8c8ff,
+        #ffe5ec
+    );
+    color: #7a2852;
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.stage {
+    display: none;
+    width: 100%;
+    max-width: 550px;
+    animation: fadeIn 0.7s ease;
+}
+
+.stage.active {
+    display: block;
+}
+
+/* CARD */
+
+.card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 3px solid #ffc2df;
+    border-radius: 28px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(180, 70, 130, 0.18);
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: clamp(27px, 6vw, 38px);
+    color: #e75499;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #bb3e84;
+}
+
+p {
+    line-height: 1.8;
+}
+
+button {
+    background: linear-gradient(
+        135deg,
+        #ff78b7,
+        #e75499
+    );
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+    box-shadow: 0 5px 15px rgba(231, 84, 153, 0.25);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(231, 84, 153, 0.35);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* INTRO PAGE */
+
+.intro-card {
+    padding: 45px 25px;
+}
+
+.cake {
+    font-size: 90px;
+    animation: bounce 2s infinite;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.intro-text {
+    font-size: 18px;
+    margin-top: 15px;
+    color: #945274;
+}
+
+/* PHOTO PAGES */
+
+.photo-card {
+    padding: 25px 20px;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 390px;
+    margin: 20px auto;
+    padding: 9px;
+    background: white;
+    border: 3px solid #ffb6d8;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(220, 90, 150, 0.18);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    display: block;
+    border-radius: 13px;
+}
+
+.caption {
+    font-size: 19px;
+    font-weight: bold;
+    color: #c94488;
+    margin: 18px 5px 5px;
+    line-height: 1.6;
+}
+
+/* MESSAGE PAGE */
+
+.message-card {
+    padding: 30px 25px;
+}
+
+.decor {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.message {
+    text-align: left;
+    background: #fff3f9;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #824464;
+    font-size: 16px;
+}
+
+.message p {
+    margin-bottom: 17px;
+}
+
+.message p:last-child {
+    margin-bottom: 0;
+}
+
+.signature {
+    text-align: center;
+    font-weight: bold;
+    color: #d34c94;
+    margin-top: 20px;
+}
+
+/* WISH PAGE */
+
+.wish-card {
+    padding: 40px 25px;
+}
+
+.wish-decor {
+    font-size: 40px;
+    margin-bottom: 20px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.wish-text {
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+.wish-emoji {
+    font-size: 75px;
+    margin: 25px 0 5px;
+}
+
+/* FINAL PAGE */
+
+.final-card {
+    position: relative;
+    z-index: 5;
+    padding: 40px 25px;
+}
+
+.final-decor {
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+.final-message {
+    font-size: 18px;
+    margin: 20px 0;
+    color: #945274;
+}
+
+.big-cake {
+    font-size: 95px;
+    margin: 15px 0;
+}
+
+.final-wishes {
+    font-size: 17px;
+    color: #945274;
+    margin: 20px 0;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    font-size: 25px;
+    opacity: 0.6;
+    animation: floatUp 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 22%;
+    animation-delay: 3s;
+    font-size: 30px;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 40%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 60%;
+    animation-delay: 2s;
+    font-size: 35px;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 75%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 90%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 50%;
+    animation-delay: 8s;
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 15px 12px;
+    }
+
+    .card {
+        padding: 25px 17px;
+        border-radius: 23px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .name {
+        font-size: 27px;
+    }
+
+    .intro-text {
+        font-size: 16px;
+    }
+
+    .photo-frame {
+        max-width: 100%;
+    }
+
+    .photo-frame img {
+        max-height: 60vh;
+    }
+
+    .caption {
+        font-size: 17px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px 15px;
+        font-size: 15px;
+    }
+
+    .message {
+        padding: 17px;
+        font-size: 15px;
+    }
+
+    .big-cake {
+        font-size: 75px;
+    }
+}

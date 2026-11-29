@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Vanessa!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="floating-hearts">
+        <span>💗</span>
+        <span>💕</span>
+        <span>🎀</span>
+        <span>💖</span>
+        <span>✨</span>
+        <span>🌷</span>
+        <span>💗</span>
+    </div>
+
+    <main class="container">
+
+        <!-- INTRO PAGE -->
+        <section class="stage active" id="introStage">
+            <div class="card intro-card">
+
+                <div class="cake">🎂</div>
+
+                <h1>Happy Birthday!</h1>
+
+                <h2 class="name">Vanessa 💗</h2>
+
+                <p class="intro-text">
+                    I prepared a little surprise for you.
+                    <br><br>
+                    Are you ready? 👀
+                </p>
+
+                <button id="openButton">
+                    Open Your Surprise 💌
+                </button>
+
+            </div>
+        </section>
+
+        <!-- FIRST PHOTO -->
+        <section class="stage" id="photoStage1">
+            <div class="card photo-card">
+
+                <h1>Picture No. 1 📸</h1>
+
+                <div class="photo-frame">
+                    <img src="images/photo1.jpg" alt="Picture 1">
+                </div>
+
+                <p class="caption">
+                    Cute ka d'yan? 🥹💗
+                </p>
+
+                <button class="nextButton">
+                    Next Picture ➡️
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SECOND PHOTO -->
+        <section class="stage" id="photoStage2">
+            <div class="card photo-card">
+
+                <h1>Picture No. 2 📸</h1>
+
+                <div class="photo-frame">
+                    <img src="images/photo2.jpg" alt="Picture 2">
+                </div>
+
+                <p class="caption">
+                    Tayo ka d'yan, anak! Picture kita, 1, 2, 3, smile! 😂📸
+                </p>
+
+                <button class="nextButton">
+                    Next Picture ➡️
+                </button>
+
+            </div>
+        </section>
+
+        <!-- THIRD PHOTO -->
+        <section class="stage" id="photoStage3">
+            <div class="card photo-card">
+
+                <h1>Picture No. 3 📸</h1>
+
+                <div class="photo-frame">
+                    <img src="images/photo3.jpg" alt="Picture 3">
+                </div>
+
+                <p class="caption">
+                    2 joint buseng 😂💗
+                </p>
+
+                <button id="messageButton">
+                    Read My Message 💌
+                </button>
+
+            </div>
+        </section>
+
+        <!-- BIRTHDAY MESSAGE -->
+        <section class="stage" id="messageStage">
+            <div class="card message-card">
+
+                <div class="decor">💗🌷🎀</div>
+
+                <h1>A Little Message For You</h1>
+
+                <div class="message">
+
+                    <p>
+                        Happy birthday, Vanessa! 💗
+                    </p>
+
+                    <p>
+                        I just want to wish you a really happy day
+                        and hope you get to enjoy every moment of it.
+                    </p>
+
+                    <p>
+                        I'm glad to have you around, and I hope
+                        this new chapter brings you more happiness,
+                        good memories, opportunities, and things
+                        that you've been wishing for.
+                    </p>
+
+                    <p>
+                        I hope you never forget to appreciate
+                        yourself, even on days when things don't
+                        go as planned. You deserve good things,
+                        genuine happiness, and people who make
+                        you feel appreciated.
+                    </p>
+
+                    <p>
+                        Enjoy your day, don't forget to smile,
+                        and don't take life too seriously today.
+                        Birthday mo naman, so ikaw ang bida! 😂
+                    </p>
+
+                    <p>
+                        Happy birthday again, Vanessa!
+                        I hope you have the best day. 💗
+                    </p>
+
+                    <p class="signature">
+                        — From me, with love and good wishes 🌷
+                    </p>
+
+                </div>
+
+                <button id="wishButton">
+                    One Last Surprise 🎁
+                </button>
+
+            </div>
+        </section>
+
+        <!-- MAKE A WISH -->
+        <section class="stage" id="wishStage">
+            <div class="card wish-card">
+
+                <div class="wish-decor">✨🌙✨</div>
+
+                <h1>Make a Wish! 🌟</h1>
+
+                <p class="wish-text">
+                    Close your eyes for a moment,
+                    <br>
+                    think of your wish,
+                    <br>
+                    and make it come true. 💗
+                </p>
+
+                <div class="wish-emoji">
+                    🕯️🎂🕯️
+                </div>
+
+                <button id="fireworksButton">
+                    My Wish Is Ready! ✨
+                </button>
+
+            </div>
+        </section>
+
+        <!-- FINAL PAGE -->
+        <section class="stage" id="finalStage">
+
+            <canvas id="fireworksCanvas"></canvas>
+
+            <div class="card final-card">
+
+                <div class="final-decor">🎉💗🎉</div>
+
+                <h1>Happy Birthday, Vanessa!</h1>
+
+                <p class="final-message">
+                    May all your wishes come true.
+                    <br>
+                    You deserve all the happiness in the world! 💗
+                </p>
+
+                <div class="big-cake">🎂</div>
+
+                <p class="final-wishes">
+                    More birthdays, more blessings,
+                    more memories, and more reasons to smile! 🌷
+                </p>
+
+                <button id="replayButton">
+                    Replay My Surprise 🔄
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="birthdayMusic" loop>
+        <source src="music/birthdaysong.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
