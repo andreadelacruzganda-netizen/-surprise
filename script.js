@@ -1,4 +1,4 @@
-```javascript
+
 const stages = [
     document.getElementById("introStage"),
     document.getElementById("photoStage1"),
@@ -10,27 +10,19 @@ const stages = [
 ];
 
 const music = document.getElementById("birthdayMusic");
-
 const canvas = document.getElementById("fireworksCanvas");
-const ctx = canvas ? canvas.getContext("2d") : null;
+const ctx = canvas.getContext("2d");
 
 let currentStage = 0;
 let fireworksAnimation = null;
 let particles = [];
 
-// CHANGE PAGE
 function showStage(stageNumber) {
-    if (stageNumber < 0 || stageNumber >= stages.length) {
-        return;
-    }
+    if (stageNumber < 0 || stageNumber >= stages.length) return;
 
-    stages.forEach(stage => {
-        if (stage) {
-            stage.classList.remove("active");
-        }
-    });
-
+    stages.forEach(stage => stage.classList.remove("active"));
     stages[stageNumber].classList.add("active");
+
     currentStage = stageNumber;
 
     window.scrollTo({
@@ -39,37 +31,30 @@ function showStage(stageNumber) {
     });
 }
 
-// OPEN SURPRISE
-const openButton = document.getElementById("openButton");
-
-openButton.addEventListener("click", async () => {
+document.getElementById("openButton").addEventListener("click", async () => {
     showStage(1);
 
     try {
         await music.play();
     } catch (error) {
-        console.error("Music could not play:", error);
+        console.error("Music playback error:", error);
     }
 });
 
-// NEXT PHOTO BUTTONS
 document.querySelectorAll(".nextButton").forEach(button => {
     button.addEventListener("click", () => {
         showStage(currentStage + 1);
     });
 });
 
-// READ MESSAGE
 document.getElementById("messageButton").addEventListener("click", () => {
     showStage(4);
 });
 
-// ONE LAST SURPRISE
 document.getElementById("wishButton").addEventListener("click", () => {
     showStage(5);
 });
 
-// FIREWORKS BUTTON
 document.getElementById("fireworksButton").addEventListener("click", () => {
     music.pause();
     music.currentTime = 0;
@@ -78,7 +63,6 @@ document.getElementById("fireworksButton").addEventListener("click", () => {
     startFireworks();
 });
 
-// REPLAY
 document.getElementById("replayButton").addEventListener("click", () => {
     stopFireworks();
 
@@ -86,20 +70,9 @@ document.getElementById("replayButton").addEventListener("click", () => {
     music.currentTime = 0;
 
     showStage(0);
-
-    particles = [];
-
-    if (ctx && canvas) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
 });
 
-// CANVAS SIZE
 function resizeCanvas() {
-    if (!canvas) {
-        return;
-    }
-
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 }
@@ -107,7 +80,6 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-// FIREWORK PARTICLE
 class Particle {
     constructor(x, y, color) {
         this.x = x;
@@ -128,19 +100,12 @@ class Particle {
     update() {
         this.x += this.velocityX;
         this.y += this.velocityY;
-
         this.velocityY += this.gravity;
-
         this.alpha -= 0.012;
     }
 
     draw() {
-        if (!ctx) {
-            return;
-        }
-
         ctx.save();
-
         ctx.globalAlpha = this.alpha;
         ctx.beginPath();
 
@@ -161,7 +126,6 @@ class Particle {
     }
 }
 
-// CREATE FIREWORK
 function createFirework(x, y) {
     const colors = [
         "#ff69b4",
@@ -174,21 +138,14 @@ function createFirework(x, y) {
         "#ffb6c1"
     ];
 
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
+    const color = colors[Math.floor(Math.random() * colors.length)];
 
     for (let i = 0; i < 90; i++) {
         particles.push(new Particle(x, y, color));
     }
 }
 
-// FIREWORK ANIMATION
 function animateFireworks() {
-    if (!ctx || !canvas) {
-        return;
-    }
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -203,24 +160,17 @@ function animateFireworks() {
     }
 
     if (Math.random() < 0.06) {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height * 0.6;
-
-        createFirework(x, y);
+        createFirework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.6
+        );
     }
 
     fireworksAnimation = requestAnimationFrame(animateFireworks);
 }
 
-// START FIREWORKS
 function startFireworks() {
     stopFireworks();
-
-    particles = [];
-
-    if (!canvas || !ctx) {
-        return;
-    }
 
     for (let i = 0; i < 5; i++) {
         createFirework(
@@ -232,7 +182,6 @@ function startFireworks() {
     animateFireworks();
 }
 
-// STOP FIREWORKS
 function stopFireworks() {
     if (fireworksAnimation !== null) {
         cancelAnimationFrame(fireworksAnimation);
@@ -240,9 +189,5 @@ function stopFireworks() {
     }
 
     particles = [];
-
-    if (ctx && canvas) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
-```
