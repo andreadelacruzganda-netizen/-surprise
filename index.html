@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday, Vanessa!</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
                 <h1>Picture No. 1 📸</h1>
 
                 <div class="photo-frame">
-                    <img src="photo1.jpg" alt="Picture 1">
+                    <img src="./photo1.jpg" alt="Picture 1">
                 </div>
 
                 <p class="caption">
@@ -72,7 +72,7 @@
                 <h1>Picture No. 2 📸</h1>
 
                 <div class="photo-frame">
-                    <img src="photo2.jpg" alt="Picture 2">
+                    <img src="./photo2.jpg" alt="Picture 2">
                 </div>
 
                 <p class="caption">
@@ -93,7 +93,7 @@
                 <h1>Picture No. 3 📸</h1>
 
                 <div class="photo-frame">
-                    <img src="photo3.jpg" alt="Picture 3">
+                    <img src="./photo3.jpg" alt="Picture 3">
                 </div>
 
                 <p class="caption">
@@ -227,11 +227,12 @@
     </main>
 
     <!-- BACKGROUND MUSIC -->
-    <audio id="birthdayMusic" loop>
-        <source src="birthdayysong.mp3" type="audio/mpeg">
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="./birthdaysong.mp3?v=3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="./script.js?v=3"></script>
 
 </body>
 </html>
